@@ -1,3 +1,4 @@
+%% 
 
 
 clc;
@@ -23,10 +24,6 @@ bvalue = 0.00003; % viscous damping at pivot of Pendulum
 cvalue = 1.5; % friction coefficient of cart
 mvalue = 0.174; % mass of pendulum
 Mvalue = 0.4104; % Mass of the cart
-
-
-
-
 
 syms M1 m1 l1 I1 g1 b1 c1 F1 x1 x2 x3 x4 %khai bao cac bien toan hoc, thay vi coi la cac gia tri dai so thi la cac bien so
 x1eq = 0; x2eq = pi; x3eq = 0; x4eq = 0; Feq = 0; %vi tri can bang dung de linearized 
@@ -75,6 +72,6 @@ Rn = [2.5e-7 0;
 C = [1 0 0 0; 
     0 1 0 0]; %y=Cx, là ma trận 2x4 vì chỉ measure được 2 tham số là vị trí và góc quay 
 
-Qn = diag([1e-9, 1e-9, 1e-2, 1e-2]); %ma trận hiệp biến nhiễu quá trình: mức độ tin tưởng vào hệ thống, mô hình toán
+Qn = diag([1e-4, 1e-4, 1e-2, 1e-2]); %ma trận hiệp biến nhiễu quá trình: mức độ tin tưởng vào hệ thống, mô hình toán
 %Qn càng bé thì càng tin tưởng vào dự báo từ mô hình
 Lkalman = lqe(Afinal,G,C,Qn,Rn);                                                                                                        
